@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+/generated
+.env
+.env.*
+!.env.example
+.clerk
+.DS_Store
+*.log

@@ -1,0 +1,43 @@
+{
+  "name": "cooksphere-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n web,api -c green,blue \"vite\" \"node --env-file=.env server/index.js\"",
+    "build": "vite build",
+    "start": "NODE_ENV=production node --env-file=.env server/index.js",
+    "preview": "vite preview",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev"
+  },
+  "dependencies": {
+    "@ai-sdk/react": "^4.0.158",
+    "@ai-sdk/xai": "^5.0.31",
+    "@clerk/express": "^2.1.84",
+    "@clerk/localizations": "^4.24.2",
+    "@clerk/react": "^6.18.2",
+    "@fontsource-variable/fraunces": "^5.2.9",
+    "@fontsource-variable/outfit": "^5.2.8",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "ai": "^7.0.154",
+    "dotenv": "^18.0.9",
+    "express": "^4.21.2",
+    "pg": "^8.23.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.9.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "prisma": "^7.10.1",
+    "vite": "^6.3.5"
+  }
+}
