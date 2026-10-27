@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: cooksphere
+          POSTGRES_PASSWORD: cooksphere
+          POSTGRES_DB: cooksphere
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cooksphere -d cooksphere"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://cooksphere:cooksphere@localhost:5432/cooksphere
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma migrate deploy
+      - run: npm run build
+      - name: Check that the database tables exist
+        run: |
+          node --input-type=module <<'EOF'
+          import { prisma } from "./server/prisma.js";
+
+          const tables = await prisma.$queryRaw`
+            SELECT tablename
+            FROM pg_tables
+            WHERE schemaname = 'public'
+            ORDER BY tablename
+          `;
+          const names = tables.map((row) => row.tablename);
+          const expected = ["conversations", "shopping_items"];
+          const missing = expected.filter((name) => !names.includes(name));
+          if (missing.length > 0) {
+            console.error("Saknade tabeller:", missing.join(", "));
+            process.exit(1);
+          }
+          console.log(names.join(", "));
+          await prisma.$disconnect();
+          EOF
