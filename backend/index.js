@@ -1,7 +1,9 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
+import swaggerUi from "swagger-ui-express";
 import { clerkMiddleware } from "@clerk/express";
+import { openApi } from "./openapi.js";
 import { requireUser } from "./auth.js";
 import { handleChat } from "./chat.js";
 import {
@@ -22,6 +24,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(clerkMiddleware());
 app.use(express.json({ limit: "1mb" }));
+
+app.get("/api/openapi.json", (req, res) => {
+  res.json(openApi);
+});
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApi, { customSiteTitle: "Cooksphere API" }));
 
 function asyncRoute(handler) {
   return (req, res, next) => {
@@ -154,8 +161,14 @@ app.post(
   }),
 );
 
+if (process.env.NODE_ENV !== "production") {
+  app.get("/", (req, res) => {
+    res.redirect("/api/docs");
+  });
+}
+
 if (process.env.NODE_ENV === "production") {
-  const dist = path.join(__dirname, "../dist");
+  const dist = path.join(__dirname, "../frontend/dist");
   app.use(express.static(dist));
   app.use((req, res, next) => {
     if (req.method !== "GET" || req.path.startsWith("/api")) return next();

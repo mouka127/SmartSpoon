@@ -168,6 +168,15 @@ code {
   color: #f6f1e7;
 }
 
+.sample-assistant{
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--olive);
+  color: #f6f1e7;
+  border-bottom-left-radius: 0;
+}
+
 .sample-assistant ol, .md ol { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .sample-list ul { list-style: none; margin: 0; padding: 0; }
 .sample-list li {

@@ -31,12 +31,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx prisma migrate deploy
+      - run: npx prisma migrate deploy --config backend/prisma7.config.ts
       - run: npm run build
       - name: Check that the database tables exist
         run: |
           node --input-type=module <<'EOF'
-          import { prisma } from "./server/prisma.js";
+          import { prisma } from "./backend/prisma.js";
 
           const tables = await prisma.$queryRaw`
             SELECT tablename
