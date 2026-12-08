@@ -12,18 +12,18 @@ jobs:
       postgres:
         image: postgres:15
         env:
-          POSTGRES_USER: cooksphere
-          POSTGRES_PASSWORD: cooksphere
-          POSTGRES_DB: cooksphere
+          POSTGRES_USER: smartspoon
+          POSTGRES_PASSWORD: smartspoon
+          POSTGRES_DB: smartspoon
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U cooksphere -d cooksphere"
+          --health-cmd "pg_isready -U smartspoon -d smartspoon"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
     env:
-      DATABASE_URL: postgresql://cooksphere:cooksphere@localhost:5432/cooksphere
+      DATABASE_URL: postgresql://smartspoon:smartspoon@localhost:5432/smartspoon
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

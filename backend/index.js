@@ -28,7 +28,7 @@ app.use(express.json({ limit: "1mb" }));
 app.get("/api/openapi.json", (req, res) => {
   res.json(openApi);
 });
-app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApi, { customSiteTitle: "Cooksphere API" }));
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApi, { customSiteTitle: "SmartSpoon API" }));
 
 function asyncRoute(handler) {
   return (req, res, next) => {
@@ -67,17 +67,14 @@ app.post(
   }),
 );
 
-app.post(
-  "/api/shopping/clear-checked",
+app.post("/api/shopping/clear-checked",
   asyncRoute(async (req, res) => {
     const userId = requireUser(req, res);
     if (!userId) return;
-    res.json({ removed: await clearCheckedShopping(userId) });
-  }),
+    res.json({ removed: await clearCheckedShopping(userId) });}),
 );
 
-app.patch(
-  "/api/shopping/:id",
+app.patch("/api/shopping/:id",
   asyncRoute(async (req, res) => {
     const userId = requireUser(req, res);
     if (!userId) return;
@@ -94,8 +91,7 @@ app.patch(
   }),
 );
 
-app.delete(
-  "/api/shopping/:id",
+app.delete("/api/shopping/:id",
   asyncRoute(async (req, res) => {
     const userId = requireUser(req, res);
     if (!userId) return;
@@ -107,8 +103,7 @@ app.delete(
   }),
 );
 
-app.get(
-  "/api/conversations",
+app.get("/api/conversations",
   asyncRoute(async (req, res) => {
     const userId = requireUser(req, res);
     if (!userId) return;
@@ -116,8 +111,7 @@ app.get(
   }),
 );
 
-app.post(
-  "/api/conversations",
+app.post("/api/conversations",
   asyncRoute(async (req, res) => {
     const userId = requireUser(req, res);
     if (!userId) return;
@@ -125,8 +119,7 @@ app.post(
   }),
 );
 
-app.get(
-  "/api/conversations/:id",
+app.get("/api/conversations/:id",
   asyncRoute(async (req, res) => {
     const userId = requireUser(req, res);
     if (!userId) return;
@@ -139,8 +132,7 @@ app.get(
   }),
 );
 
-app.delete(
-  "/api/conversations/:id",
+app.delete("/api/conversations/:id",
   asyncRoute(async (req, res) => {
     const userId = requireUser(req, res);
     if (!userId) return;
@@ -152,8 +144,7 @@ app.delete(
   }),
 );
 
-app.post(
-  "/api/chat",
+app.post("/api/chat",
   asyncRoute(async (req, res) => {
     const userId = requireUser(req, res);
     if (!userId) return;
@@ -182,9 +173,9 @@ app.use((error, req, res, next) => {
     next(error);
     return;
   }
-  res.status(500).json({ error: "Något gick fel." });
+  res.status(500).json({ error: "Something went wrong." });
 });
 
 app.listen(port, () => {
-  console.log(`Cooksphere API på http://localhost:${port}`);
+  console.log(`SmartSpoon API på http://localhost:${port}`);
 });

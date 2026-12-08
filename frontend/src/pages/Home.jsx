@@ -11,7 +11,7 @@ export function Home() {
           <em> Vi tar receptet och inköpen.</em>
         </h1>
         <p className="lede">
-          Beskriv middagen, vad som finns hemma och hur många ni är. Cooksphere
+          Beskriv middagen, vad som finns hemma och hur många ni är. SmartSpoon
           diskuterar rätten med dig och lägger ingredienserna på din inköpslista.
         </p>
         <div className="hero-actions">

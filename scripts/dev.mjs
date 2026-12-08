@@ -62,7 +62,7 @@ async function ensurePostgres() {
   console.log("Startar PostgreSQL…");
   const started =
     (await tryStart("brew", ["services", "start", "postgresql@15"])) ||
-    (await tryStart("docker", ["start", "cooksphere-db"]));
+    (await tryStart("docker", ["start", "smartspoon-db"]));
 
   if (!started) {
     console.error("Kunde inte starta PostgreSQL med Homebrew eller Docker.");
